@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- This line makes the page fit properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classic Snake Game</title>
+
+  <!-- Connect the CSS file (the look of the game) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="game-container">
+
+    <!-- Title -->
+    <h1>Classic Snake Game</h1>
+
+    <!-- Score and high score -->
+    <div class="scoreboard">
+      <div class="score-box">Score: <span id="score">0</span></div>
+      <div class="score-box">High Score: <span id="highScore">0</span></div>
+    </div>
+
+    <!-- Game control buttons -->
+    <div class="buttons">
+      <button id="startButton">Start Game</button>
+      <button id="pauseButton">Pause</button>
+      <button id="restartButton">Restart</button>
+    </div>
+
+    <!-- The game board. The canvas is where the snake and apple are drawn. -->
+    <div class="board-wrapper">
+      <canvas id="gameBoard" width="400" height="400"></canvas>
+
+      <!-- This message covers the board at the start, when paused, and when the game is over -->
+      <div id="overlay" class="overlay">
+        <h2 id="overlayTitle">Ready?</h2>
+        <p id="overlayText">Press Start Game to begin</p>
+        <button id="playAgainButton" class="hidden">Play Again</button>
+      </div>
+    </div>
+
+    <!-- Optional touch controls for phones and tablets -->
+    <div class="touch-controls">
+      <button class="touch-up" data-direction="up">&#9650;</button>
+      <button class="touch-left" data-direction="left">&#9664;</button>
+      <button class="touch-down" data-direction="down">&#9660;</button>
+      <button class="touch-right" data-direction="right">&#9654;</button>
+    </div>
+
+    <!-- Instructions -->
+    <div class="instructions">
+      <h3>How to Play</h3>
+      <ul>
+        <li>Use the <strong>Arrow Keys</strong> to move the snake.</li>
+        <li>Eat the <strong>red apples</strong> to grow and score points.</li>
+        <li>Press <strong>Spacebar</strong> to pause or resume.</li>
+        <li>Don't hit the walls or your own tail!</li>
+        <li>On a phone? Use the arrow buttons below the board.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Connect the JavaScript file (the game logic). It goes last so the HTML above is loaded first. -->
+  <script src="script.js"></script>
+</body>
+</html>
